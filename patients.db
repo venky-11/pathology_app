@@ -1,0 +1,25 @@
+import sqlite3
+
+# Connect (this will create patients.db if it doesn’t exist)
+conn = sqlite3.connect("patients.db")
+cursor = conn.cursor()
+
+# Create a patients table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS patients (
+    patient_id TEXT PRIMARY KEY,
+    name TEXT,
+    age INTEGER,
+    gender TEXT,
+    blood_group TEXT
+)
+""")
+
+# Insert sample patients
+cursor.execute("INSERT INTO patients VALUES (?, ?, ?, ?, ?)", 
+               ("12345", "Ramesh Kumar", 45, "Male", "B+"))
+cursor.execute("INSERT INTO patients VALUES (?, ?, ?, ?, ?)", 
+               ("67890", "Anita Sharma", 32, "Female", "O-"))
+
+conn.commit()
+conn.close()
